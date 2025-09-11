@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Animated brown border utility */
+:root {
+  --angle: 0deg;
+}
+
+@keyframes spin-border {
+  to { --angle: 360deg; }
+}
+
+.animated-border-brown {
+  position: relative;
+  background: conic-gradient(from var(--angle), #7a4e2b, #b07b55, #7a4e2b);
+  animation: spin-border 8s linear infinite;
+  padding: 3px; /* controls border thickness */
+}
+
+/* Inner content reset to show just the border */
+.animated-border-inner {
+  background: white;
+}

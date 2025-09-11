@@ -141,9 +141,10 @@ const About: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-white/95 p-8 md:p-10 rounded-2xl shadow-lg border border-teal-100 ring-1 ring-gray-100"
+            className="animated-border-brown rounded-2xl"
           >
-            <div className="text-center mb-8">
+            <div className="animated-border-inner bg-white/95 p-8 md:p-10 rounded-2xl shadow-lg ring-1 ring-gray-100">
+              <div className="text-center mb-8">
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-600">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
                   <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
@@ -218,32 +219,8 @@ const About: React.FC = () => {
                 We will get back to you as soon as possible.
               </p>
 
-              <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-xl text-sm text-gray-700">
-                <li className="flex items-start gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-5 w-5 text-teal-600">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                  Full name and contact number
-                </li>
-                <li className="flex items-start gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-5 w-5 text-teal-600">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                  Company or business name
-                </li>
-                <li className="flex items-start gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-5 w-5 text-teal-600">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                  Reason for your communication
-                </li>
-                <li className="flex items-start gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-5 w-5 text-teal-600">
-                    <path d="M20 6 9 17l-5-5"/>
-                  </svg>
-                  Any relevant document references (optional)
-                </li>
-              </ul>
+              
+              </div>
             </div>
           </motion.div>
         </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 // Removed unused icons to satisfy linter
 
@@ -7,6 +7,28 @@ const About: React.FC = () => {
   const emailAddress = 'admin@bluewavezone.co.za';
   const mailtoHref = `mailto:${emailAddress}?subject=${encodeURIComponent('Blue Wave Zone enquiry')}`;
   const [copied, setCopied] = useState(false);
+  const [canLottieEl, setCanLottieEl] = useState(false);
+  const [canLordEl, setCanLordEl] = useState(false);
+  const [lottieAssetOk, setLottieAssetOk] = useState(false);
+
+  useEffect(() => {
+    // Check for custom elements after scripts load
+    try {
+      // @ts-ignore
+      const hasLottie = typeof customElements !== 'undefined' && !!customElements.get('lottie-player');
+      // @ts-ignore
+      const hasLord = typeof customElements !== 'undefined' && !!customElements.get('lord-icon');
+      setCanLottieEl(hasLottie);
+      setCanLordEl(hasLord);
+    } catch (_) {
+      setCanLottieEl(false);
+      setCanLordEl(false);
+    }
+    // Also verify the lottie JSON is reachable (prevents warning icon fallback in prod)
+    fetch('/images/wired-outline-177-envelope-send-in-assembly.json', { method: 'GET' })
+      .then((res) => setLottieAssetOk(res.ok))
+      .catch(() => setLottieAssetOk(false));
+  }, []);
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(emailAddress);
@@ -146,15 +168,33 @@ const About: React.FC = () => {
             <div className="animated-border-inner bg-white/95 p-8 md:p-10 rounded-2xl shadow-lg ring-1 ring-gray-100">
               <div className="text-center mb-8">
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 overflow-hidden">
-                <lottie-player
-                  src="/images/wired-outline-177-envelope-send-in-assembly.json"
-                  background="transparent"
-                  speed="1"
-                  loop
-                  autoplay
-                  style={{ width: '40px', height: '40px' }}
-                  aria-label="Animated mail icon"
-                />
+                {canLottieEl && lottieAssetOk ? (
+                  // Lottie local JSON animation
+                  <lottie-player
+                    src="/images/wired-outline-177-envelope-send-in-assembly.json"
+                    background="transparent"
+                    speed="1"
+                    loop
+                    autoplay
+                    style={{ width: '40px', height: '40px' }}
+                    aria-label="Animated mail icon"
+                  />
+                ) : canLordEl ? (
+                  // Lordicon CDN fallback
+                  <lord-icon
+                    src="https://cdn.lordicon.com/mrdiiocb.json"
+                    trigger="loop"
+                    colors="primary:#7a4e2b,secondary:#b07b55"
+                    style={{ width: '28px', height: '28px' }}
+                    aria-label="Animated mail icon"
+                  />
+                ) : (
+                  // Static SVG fallback
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-teal-600">
+                    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                    <path d="m22 6-10 7L2 6" />
+                  </svg>
+                )}
               </div>
               <h2 className="text-3xl font-bold text-[var(--color-brown)] mb-2">Contact Us</h2>
               <p className="text-gray-600">Send us your inquiries or document requests</p>

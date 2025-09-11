@@ -171,6 +171,12 @@ const About: React.FC = () => {
                   <span className="ml-2">{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
+              <p className="text-gray-700 text-center mt-2">
+                Provide us with your personal and contact details, the name of your company or business plus the reason for your communication.
+              </p>
+              <p className="text-gray-700 text-center">
+                We will get back to you as soon as possible.
+              </p>
             </div>
           </div>
         </div>

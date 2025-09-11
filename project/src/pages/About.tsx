@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 const About: React.FC = () => {
 
   const emailAddress = 'admin@bluewavezone.co.za';
+  const mailtoHref = `mailto:${emailAddress}?subject=${encodeURIComponent('Blue Wave Zone enquiry')}`;
   const [copied, setCopied] = useState(false);
   const handleCopyEmail = async () => {
     try {
@@ -133,25 +134,57 @@ const About: React.FC = () => {
       </section>
 
       {/* Contact Card Section */}
-      <section className="bg-gray-50 py-16">
+      <section className="bg-gradient-to-b from-gray-50 via-white to-gray-50 py-20">
         <div className="max-w-3xl mx-auto px-4">
-          <div className="bg-white p-8 rounded-lg shadow-md">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="bg-white/95 p-8 md:p-10 rounded-2xl shadow-lg border border-teal-100 ring-1 ring-gray-100"
+          >
             <div className="text-center mb-8">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-600">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+                  <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                  <path d="m22 6-10 7L2 6" />
+                </svg>
+              </div>
               <h2 className="text-3xl font-bold text-[var(--color-brown)] mb-2">Contact Us</h2>
               <p className="text-gray-600">Send us your inquiries or document requests</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 px-3 py-1 text-xs font-medium">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                  </svg>
+                  Response: &lt; 24h
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-gray-50 text-gray-700 border border-gray-200 px-3 py-1 text-xs font-medium">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                    <path d="M3 5h18M3 12h18M3 19h18"/>
+                  </svg>
+                  Mon–Fri
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-gray-50 text-gray-700 border border-gray-200 px-3 py-1 text-xs font-medium">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                    <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  South Africa
+                </span>
+              </div>
             </div>
-            <div className="w-full flex flex-col items-center gap-3">
+            <div className="w-full flex flex-col items-center gap-5">
               <p className="text-gray-700 text-center">
                 If you wish to contact us with a query or request use the following email address:
               </p>
-              <div className="flex items-center gap-2">
-                <a href={`mailto:${emailAddress}`} className="text-teal-700 font-medium">
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <a href={mailtoHref} className="font-mono text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-md hover:bg-teal-100 transition-colors" title="Email us">
                   {emailAddress}
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50"
+                  className="inline-flex items-center rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 active:scale-[0.99] transition"
                   aria-label="Copy email address"
                   title={copied ? 'Copied!' : 'Copy email address'}
                 >
@@ -170,15 +203,49 @@ const About: React.FC = () => {
                   </svg>
                   <span className="ml-2">{copied ? 'Copied' : 'Copy'}</span>
                 </button>
+                {copied && (
+                  <span className="text-teal-700 text-sm font-medium">Copied!</span>
+                )}
+                <span className="sr-only" aria-live="polite">{copied ? 'Email copied to clipboard' : ''}</span>
               </div>
+
+              <div className="h-px w-full max-w-md bg-gradient-to-r from-transparent via-teal-200 to-transparent my-4" />
+
               <p className="text-gray-700 text-center mt-2">
                 Provide us with your personal and contact details, the name of your company or business plus the reason for your communication.
               </p>
               <p className="text-gray-700 text-center">
                 We will get back to you as soon as possible.
               </p>
+
+              <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-xl text-sm text-gray-700">
+                <li className="flex items-start gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-5 w-5 text-teal-600">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                  Full name and contact number
+                </li>
+                <li className="flex items-start gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-5 w-5 text-teal-600">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                  Company or business name
+                </li>
+                <li className="flex items-start gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-5 w-5 text-teal-600">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                  Reason for your communication
+                </li>
+                <li className="flex items-start gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-5 w-5 text-teal-600">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                  Any relevant document references (optional)
+                </li>
+              </ul>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

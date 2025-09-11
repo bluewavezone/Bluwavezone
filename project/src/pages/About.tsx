@@ -210,8 +210,6 @@ const About: React.FC = () => {
                 <span className="sr-only" aria-live="polite">{copied ? 'Email copied to clipboard' : ''}</span>
               </div>
 
-              <div className="h-px w-full max-w-md bg-gradient-to-r from-transparent via-teal-200 to-transparent my-4" />
-
               <p className="text-gray-700 text-center mt-2">
                 Provide us with your personal and contact details, the name of your company or business plus the reason for your communication.
               </p>
